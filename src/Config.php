@@ -198,6 +198,21 @@ class Config
     }
 
     /**
+     * Tells whether the container exists, without initializing it
+     *
+     * Unlike get(), has() and definition(), it never runs the auto-initialization from
+     * config/ConfigBootstrap.php and never throws: it is false until Config::initialize() is called
+     * or the first access auto-initializes the container, and again after reset(). Use it in code
+     * that can run without a configuration (a library used outside an application, a unit test).
+     *
+     * @return bool
+     */
+    public static function isInitialized(): bool
+    {
+        return self::$container !== null;
+    }
+
+    /**
      * Resets the container and definition to null
      *
      * This clears the current container and definition, allowing for re-initialization.

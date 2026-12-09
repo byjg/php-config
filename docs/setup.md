@@ -130,7 +130,7 @@ The only thing that matters is the extension. It can be only `.env` or `.php`.
 
 This option is useful when you have a lot of configuration files, and you want to split them into multiple files.
 
-You can combine both folder and standalone files. In that case, the individual files will take precedence over folder files.
+You can combine both folder and standalone files. In that case, the folder files take precedence over the individual files (they are loaded after them, see [Load Priority](#load-priority)).
 
 
 ## Inheritance between environments
