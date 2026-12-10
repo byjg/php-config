@@ -70,6 +70,36 @@ PHP;
         $this->assertEquals('string', $result);
     }
 
+    public function testIsInitialized()
+    {
+        // No bootstrap file: answers false instead of throwing
+        $this->assertFalse(Config::isInitialized());
+
+        file_put_contents($this->bootstrapFile, <<<'PHP'
+<?php
+
+use ByJG\Config\ConfigInitializeInterface;
+use ByJG\Config\Definition;
+use ByJG\Config\Environment;
+
+return new class implements ConfigInitializeInterface {
+    public function loadDefinition(?string $env = null): Definition {
+        return (new Definition())->addEnvironment(new Environment('test'));
+    }
+};
+PHP);
+        putenv('APP_ENV=test');
+
+        // It does not trigger the auto-initialization itself
+        $this->assertFalse(Config::isInitialized());
+
+        Config::get('property1');
+        $this->assertTrue(Config::isInitialized());
+
+        Config::reset();
+        $this->assertFalse(Config::isInitialized());
+    }
+
     public function testAutoInitializeWithoutBootstrapFile()
     {
         $this->expectException(RunTimeException::class);

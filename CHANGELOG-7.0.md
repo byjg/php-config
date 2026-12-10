@@ -1,8 +1,5 @@
 # Changelog - Version 7.0
 
-> **Status: in development.** This document tracks changes landing on the `7.0` branch.
-> Nothing here is released yet, and the contents may still change.
-
 ## New Features
 
 ### `LazyParam` uses native lazy objects on PHP 8.4+
@@ -82,6 +79,14 @@ Inside a configuration definition, prefer `Param::container()`. `Config::getCont
 while the configuration is being built: the facade is populated only after `Definition::build()` returns,
 so a call made during the build recurses into auto-initialization and throws `RunTimeException`.
 
+### `Config::isInitialized()`
+
+Tells whether the container exists, without running the auto-initialization and without throwing.
+`get()`, `has()`, `raw()` and `definition()` auto-initialize and throw `RunTimeException` when there
+is no configuration, so code that can run without one (a library used outside an application, a unit
+test) had no way to ask. It is `false` until `Config::initialize()` or the first access, and again after
+`Config::reset()`.
+
 ### `{__ROOT__}` in `.env` values
 
 `{__ROOT__}` in a `.env` value is replaced, when the file is loaded, by the project root: the directory
@@ -145,9 +150,6 @@ Not a plain change of casing: `KeyStatusEnum::STATIC` is now `KeyStatusEnum::Val
 ### ByJG dependencies
 
 - `byjg/cache-engine` is now `^7.0`.
-
-While 7.0 is unreleased these resolve to `7.0.x-dev` from each component's
-`7.0` branch, via `minimum-stability: dev` with `prefer-stable: true`.
 
 ## Toolchain
 

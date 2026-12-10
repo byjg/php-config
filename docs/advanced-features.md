@@ -54,7 +54,7 @@ There are two cache modes available:
 
 You can use any PSR-16 compatible cache implementation. The library works well with:
 
-- [byjg/cache-engine](https://github.com/byjg/cache-engine)
+- [byjg/cache-engine](https://opensource.byjg.com/docs/php/cache-engine)
 - Any other PSR-16 implementation
 
 ## Abstract and Final Environments

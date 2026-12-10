@@ -118,6 +118,21 @@ if (Config::has('api.key')) {
 }
 ```
 
+### Checking whether the container exists
+
+`has()`, like `get()`, `raw()` and `definition()`, auto-initializes the container and throws
+`RunTimeException` when there is no configuration. Code that can also run without one (a library used
+outside an application, a unit test) asks `Config::isInitialized()` first. It never auto-initializes and
+never throws: it is `false` until `Config::initialize()` is called or the first access auto-initializes
+the container, and again after `Config::reset()`.
+
+```php
+<?php
+use ByJG\Config\Config;
+
+$enabled = Config::isInitialized() && Config::has('feature.flag') && Config::get('feature.flag');
+```
+
 ## Getting File Paths
 
 For file-based configuration values, you can get the resolved path:
@@ -204,6 +219,7 @@ $value = Config::get('some.key'); // Triggers auto-initialization
 | `getAsFilename(string $id)`                               | Gets the value as a resolved filename path                              |
 | `definition()`                                            | Gets the Definition instance (auto-initializes if needed)               |
 | `getContainer()`                                          | Gets the PSR-11 Container (prefer `Param::container()` inside DI)       |
+| `isInitialized()`                                         | Whether the container exists; never auto-initializes and never throws   |
 | `reset()`                                                 | Resets the container and definition, allowing re-initialization         |
 
 ## Example Use Case
