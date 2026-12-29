@@ -147,6 +147,10 @@ Not a plain change of casing: `KeyStatusEnum::STATIC` is now `KeyStatusEnum::Val
 - PHP 8.3, 8.4, 8.5 and 8.6 are now supported: `"php": ">=8.3 <8.7"`.
   The previous `<8.6` upper bound excluded PHP 8.6, since `<8.6` is exclusive.
 
+- `laravel/serializable-closure` is now `^2.0.16`. Every earlier version is affected by the security advisory
+  [GHSA-m597-c24f-qfh7](https://github.com/laravel/serializable-closure/security/advisories/GHSA-m597-c24f-qfh7),
+  so Composer refuses to install 1.x.
+
 ### ByJG dependencies
 
 - `byjg/cache-engine` is now `^7.0`.
