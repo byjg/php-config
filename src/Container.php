@@ -6,7 +6,6 @@ use ByJG\Config\Exception\ConfigException;
 use ByJG\Config\Exception\RunTimeException;
 use Exception;
 use ByJG\Config\Exception\DependencyInjectionException;
-use Laravel\SerializableClosure\Exceptions\PhpVersionNotSupportedException;
 use Laravel\SerializableClosure\SerializableClosure;
 use ByJG\Config\Exception\KeyNotFoundException;
 use Closure;
@@ -51,7 +50,6 @@ class Container implements ContainerInterface, ContainerInterfaceExtended
      * @throws InvalidArgumentException
      * @throws KeyNotFoundException
      * @throws NotFoundExceptionInterface
-     * @throws PhpVersionNotSupportedException
      * @throws ReflectionException
      */
     public function __construct(array $config, ?string $definitionName = null, ?CacheInterface $cacheObject = null, CacheModeEnum $cacheMode = CacheModeEnum::MultipleFiles)
@@ -298,7 +296,6 @@ class Container implements ContainerInterface, ContainerInterfaceExtended
 
     /**
      * @throws InvalidArgumentException
-     * @throws PhpVersionNotSupportedException
      * @throws Exception
      */
     public function saveToCache(string $definitionName, CacheInterface $cacheObject, CacheModeEnum $cacheModeEnum = CacheModeEnum::MultipleFiles): bool
